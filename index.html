@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>HR Teaching Bot – SHR018-3 • v3.3-anchortabs-full (12 weeks)</title>
+<style>
+  :root{--bg:#0b1120;--panel:#111827;--muted:#9ca3af;--text:#e5e7eb;--accent:#60a5fa;--good:#22c55e;--bad:#ef4444;--fs:16px}
+  html{font-size:var(--fs)} *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;background:var(--bg);color:var(--text)}
+  header{position:sticky;top:0;z-index:20;background:#0b1120;border-bottom:1px solid #1f2937}
+  .wrap{max-width:1260px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.4rem;margin:0 0 .25rem}
+  .sub{color:var(--muted);font-size:.85rem}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:36px;width:auto;border-radius:4px;border:1px solid #1f2937;background:#0b1220}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  nav.tabs a{padding:8px 12px;background:#0f172a;border:1px solid #1f2937;border-radius:8px;color:var(--muted);text-decoration:none}
+  nav.tabs a:hover{border-color:#334155;color:#e5e7eb}
+  main{max-width:1260px;margin:10px auto;padding:16px}
+  .panel{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;margin-bottom:16px}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .col{flex:1;min-width:260px}
+  label{display:block;font-weight:600;margin-top:10px}
+  input[type=text],textarea,select{width:100%;background:#0b1220;color:#e5e7eb;border:1px solid #334155;border-radius:8px;padding:10px}
+  textarea{min-height:120px}
+  button{background:var(--accent);color:#081018;border:none;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--text);border:1px solid #334155}
+  .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#0b1220;border:1px solid #334155;color:#93c5fd;font-size:.8rem}
+  .chat{height:360px;overflow:auto;padding:8px;background:#0b1220;border:1px solid #334155;border-radius:8px}
+  .msg{display:flex;gap:10px;margin:10px 0}
+  .msg .who{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .msg .bubble{flex:1;padding:10px 12px;border-radius:10px;background:#0f172a;border:1px solid #233047}
+  .badge{padding:4px 8px;border-radius:6px;background:#0b1220;border:1px solid #334155;font-size:.75rem}
+  .divider{height:1px;background:#1f2937;margin:12px 0}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #233047;padding:6px}
+  .small{font-size:.85rem;color:var(--muted)}
+  .footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px}
+  /* Accessibility */
+  [data-hc="on"]{ --bg:#000; --panel:#0a0a0a; --text:#fff; --muted:#d1d5db; --accent:#ffd000; --good:#00ff87; --bad:#ff4d4d; }
+  /* CSS-only tabs fallback: show only targeted section; default show #settings */
+  .panel{display:none}
+  #settings.panel{display:block}
+  .panel:target{display:block}
+</style>
+<noscript>
+<div style="background:#ffd000;color:#000;padding:8px;text-align:center;font-weight:700">JavaScript is disabled or blocked. Tabs will still switch (CSS anchors). Interactive engines require JavaScript.</div>
+</noscript>
+</head>
+<body><div contenteditable="true" style="border:2px dashed #007BFF; padding:10px; margin:10px;">Click here to edit this content. You can modify this section without any coding knowledge.</div>
+<script>
+function enableEditing() {
+    document.body.contentEditable = true;
+    document.designMode = 'on';
+    alert("Editing enabled. You can now modify the content directly on the page.");
+}
+function disableEditing() {
+    document.body.contentEditable = false;
+    document.designMode = 'off';
+    alert("Editing disabled.");
+}
+</script>
+<button onclick="enableEditing()">Enable Editing</button>
+<button onclick="disableEditing()">Disable Editing</button>
+<header>
+<div class="wrap">
+<div class="brand">
+<img alt="Logo" id="brandLogo" onerror="this.style.display='none'" src="https://upload.wikimedia.org/wikipedia/en/8/87/University_of_Bedfordshire_logo.svg"/>
+<div>
+<h1 id="brandTitle">HR Teaching Bot <span class="pill">Contemporary Issues – SHR018-3</span></h1>
+<div class="sub" id="brandSub">University of Bedfordshire Business School • Module lead: Brij Naysmith • 12-week delivery • 4-hour sessions • Educational use only</div>
+<div class="small">JS Self‑test: <span id="jsStatus">not run</span></div>
+</div>
+</div>
+<nav class="tabs" id="tabs">
+<a class="tab" href="#settings">Settings</a>
+<a class="tab" href="#plan">Week Plan (12 weeks)</a>
+<a class="tab" href="#quiz">Quizzes</a>
+<a class="tab" href="#role">Role-Play</a>
+<a class="tab" href="#cases">Case Packs</a>
+<a class="tab" href="#policy">Policy Builder</a>
+<a class="tab" href="#assess">Assessment Prep</a>
+<a class="tab" href="#analytics">Analytics</a>
+<a class="tab" href="#about">Notes</a>
+</nav>
+</div>
+</header>
+<main>
+<!-- Settings -->
+<section class="panel" id="settings">
+<h2>Branding, Accessibility &amp; Settings</h2>
+<div class="row">
+<div class="col">
+<label>Institution</label><input id="inst" type="text" value="University of Bedfordshire Business School"/>
+<label>Module</label><input id="module" type="text" value="SHR018-3 Contemporary Issues in the Workplace"/>
+<label>Tutor / Module Lead</label><input id="tutor" type="text" value="Brij Naysmith"/>
+<label>Logo URL</label><input id="logoUrl" type="text" value="https://upload.wikimedia.org/wikipedia/en/8/87/University_of_Bedfordshire_logo.svg"/>
+<label>Accent Colour (hex)</label><input id="accent" type="text" value="#60a5fa"/>
+<label>High Contrast</label><select id="hc"><option selected="" value="off">Off</option><option value="on">On</option></select>
+<div style="margin-top:10px;display:flex;gap:8px">
+<button id="saveBrand">Apply</button>
+<button class="ghost" id="resetBrand">Reset</button>
+</div>
+<div class="small" id="saveStatus"></div>
+</div>
+</div>
+</section>
+<!-- Week Plan -->
+<section class="panel" id="plan">
+<h2>Suggested 12‑Week Plan (4‑hour sessions)</h2>
+<div class="small">Export a lesson plan for any week.</div>
+<div class="row">
+<div class="col"><ol class="list" id="weekList"></ol></div>
+<div class="col">
+<div class="panel">
+<h3>Lesson Plan Generator</h3>
+<label>Select Week</label>
+<select id="planWeek"></select>
+<label>Custom Focus (optional)</label>
+<input id="planFocus" placeholder="e.g., focus on inclusion risks in hybrid" type="text"/>
+<button id="downloadPlan" style="margin-top:8px">Download Lesson Plan (.doc)</button>
+<div class="divider"></div>
+<div class="small">Default 4‑hour structure: 15′ intro • 60′ concept &amp; cases • 15′ break • 60′ role‑play • 15′ break • 60′ policy/strategy lab • 15′ wrap.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quizzes -->
+<section class="panel" id="quiz">
+<h2>Quizzes</h2>
+<label>Topic</label>
+<select id="quizTopic"></select>
+<div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button id="startQuiz">Start</button><button class="ghost" id="shuffle">Shuffle</button><span class="badge" id="quizStatus">Ready</span></div>
+<div class="divider"></div>
+<div class="row">
+<div class="col"><div class="panel" id="quizArea" style="display:none"></div></div>
+<div class="col">
+<div class="panel"><div class="small">KPIs</div>
+<table><tr><th>Questions</th><td id="kpiQ">0</td></tr><tr><th>Score</th><td id="kpiScore">0%</td></tr><tr><th>Time</th><td id="kpiTime">0:00</td></tr></table>
+</div>
+</div>
+</div>
+</section>
+<!-- Role‑Play -->
+<section class="panel" id="role">
+<h2>Role‑Play Simulator</h2>
+<div class="row">
+<div class="col">
+<label>Scenario</label><select id="scenario"></select>
+<label>Difficulty</label><select id="difficulty"><option value="easy">Easy</option><option selected="" value="standard">Standard</option><option value="hard">Hard</option></select>
+<label>Instructor Mode</label><select id="instructor"><option selected="" value="off">Off</option><option value="on">On</option></select>
+<label>Case Pack Context</label><select id="casePackSel"></select>
+<div class="chat" id="chat" style="margin-top:8px"></div>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="userInput" placeholder="Type what you would say next…" style="flex:1" type="text"/><button id="send">Send</button><button class="ghost" id="reset">Reset</button></div>
+</div>
+<div class="col">
+<div class="panel">
+<div class="small">Observed Behaviours</div>
+<ul class="list small" id="behaviours"></ul>
+<div class="divider"></div>
+<table><tr><th>Score</th><td id="roleScore">0</td></tr><tr><th>Duration</th><td id="roleTime">0:00</td></tr><tr><th>Turns</th><td id="roleTurns">0</td></tr></table>
+<div class="divider"></div>
+<div class="small" id="ukSignpost"></div>
+<div class="divider"></div>
+<button class="ghost" id="exportTranscript">Export Transcript (.csv)</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Case Packs -->
+<section class="panel" id="cases">
+<h2>Case Packs</h2>
+<div class="row">
+<div class="col">
+<label>Case Pack</label><select id="casePack"></select>
+<div style="margin-top:8px;display:flex;gap:8px"><button id="loadCase">Load into Role‑Play</button><button class="ghost" id="downloadCase">Download Pack (.doc)</button></div>
+</div>
+<div class="col">
+<div class="panel"><div class="small">Overview</div><div id="casePreview" style="background:white;color:black;padding:12px;border-radius:8px;min-height:160px"></div></div>
+</div>
+</div>
+</section>
+<!-- Policy Builder -->
+<section class="panel" id="policy">
+<h2>Policy Builder</h2>
+<div class="row">
+<div class="col">
+<label>Organisation name</label><input id="orgName" type="text" value="University of Bedfordshire"/>
+<label>Policy Type</label><select id="policyType"><option selected="" value="hybrid">Hybrid &amp; Flexible Working Policy</option><option value="wellbeing">Mental Health &amp; Wellbeing Policy</option><option value="deib">DEIB Policy</option><option value="ai">AI, Automation &amp; Data Ethics Policy</option><option value="esg">Sustainability &amp; ESG People Policy</option><option value="disciplinary">Disciplinary Policy</option><option value="grievance">Grievance Policy</option><option value="performance">Performance Management Policy</option></select>
+<label>Principles</label><textarea id="principles"></textarea>
+<label>Stages / Procedure (one per line)</label><textarea id="stages"></textarea>
+<label>Timescales</label><input id="timescales" type="text"/>
+<label>Employee Rights</label><textarea id="rights"></textarea>
+<div style="margin-top:10px"><button id="buildPolicy">Build Policy</button> <button class="ghost" disabled="" id="downloadPolicy">Download .doc</button></div>
+</div>
+<div class="col">
+<div class="panel"><div class="small">Preview</div><div id="policyPreview" style="background:white;color:black;padding:16px;border-radius:8px;height:360px;overflow:auto"><em>Your policy will render here…</em></div><div class="divider"></div><div class="small" id="ukPolicyNote"></div></div>
+</div>
+</div>
+</section>
+<!-- Assessment Prep -->
+<section class="panel" id="assess">
+<h2>Assessment Prep</h2>
+<div class="row">
+<div class="col">
+<div class="panel">
+<h3>Assessment 1 – Issue Analysis Planner (2,400 words)</h3>
+<label>Choose a contemporary issue</label><select id="a1Issue"></select>
+<label>Context / Sector (optional)</label><input id="a1Sector" placeholder="e.g., NHS, HE, Retail, Tech Startup" type="text"/>
+<label>Key Focus</label><textarea id="a1Focus"></textarea>
+<button id="buildA1">Build Analysis Outline</button>
+<button class="ghost" disabled="" id="downloadA1">Download Outline (.doc)</button>
+<div class="divider"></div>
+<div id="a1Preview" style="background:white;color:black;padding:12px;border-radius:8px;min-height:120px"></div>
+</div>
+</div>
+<div class="col">
+<div class="panel">
+<h3>Assessment 2 – Strategy Builder (3,600 words)</h3>
+<label>Use the same issue</label><select id="a2Issue"></select>
+<div class="row" id="a2Components" style="gap:8px"></div>
+<label>Objectives (SMART)</label><textarea id="a2Objectives"></textarea>
+<label>Timescale &amp; Milestones</label><textarea id="a2Timeline"></textarea>
+<button id="buildA2">Build Strategy</button>
+<button class="ghost" disabled="" id="downloadA2">Download Strategy (.doc)</button>
+<div class="divider"></div>
+<div id="a2Preview" style="background:white;color:black;padding:12px;border-radius:8px;min-height:120px"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Analytics -->
+<section class="panel" id="analytics">
+<h2>Analytics</h2>
+<div class="row">
+<div class="col"><div class="panel"><strong>Quiz Analytics</strong><div class="small" id="quizSummary"></div><button id="downloadQuizCSV">Download Quiz Results (.csv)</button></div></div>
+<div class="col"><div class="panel"><strong>Role‑Play Analytics</strong><div class="small" id="roleSummary"></div><button class="ghost" id="downloadRoleCSV">Download Role‑Play Scores (.csv)</button><button class="ghost" id="downloadRoleTurns">Download Role‑Play Turns (.csv)</button></div></div>
+</div>
+</section>
+<!-- Notes -->
+<section class="panel" id="about">
+<h2>Notes &amp; Guidance</h2>
+<p class="small">Built for <strong>SHR018‑3</strong>. No data leaves the browser. UK signposting is educational, not legal advice. Align with institutional policy.</p>
+</section>
+<div class="footer">© 2025 HR Teaching Bot – v3.3-anchortabs-full (12 weeks) • Educational use • No data leaves the browser</div>
+</main>
+<script>
+// ---------- Self-test & helpers ----------
+(function(){
+  var js = document.getElementById('jsStatus'); if(js){ js.textContent='OK'; js.style.color='#22c55e'; }
+  var $ = function(s){ return document.querySelector(s) }, $$ = function(s){ return Array.from(document.querySelectorAll(s)) };
+  function download(filename, content, mime){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:mime||'text/plain'})); a.download=filename; a.click(); }
+  function shuffle(arr){ return arr.map(function(v){return [Math.random(),v]}).sort(function(a,b){return a[0]-b[0]}).map(function(v){return v[1]}); }
+  function timeFmt(ms){ var s=Math.floor(ms/1000), m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0'); }
+
+  // ---------- Branding ----------
+  function applyBrand(){
+    var inst=$('#inst').value, module=$('#module').value, tutor=$('#tutor').value, logo=$('#logoUrl').value, acc=$('#accent').value, hc=$('#hc').value;
+    $('#brandTitle').innerHTML = 'HR Teaching Bot <span class="pill">'+module+'</span>';
+    $('#brandSub').textContent = inst+' • Module lead: '+tutor+' • 12-week delivery • 4-hour sessions • Educational use only';
+    if(logo){ var img=$('#brandLogo'); img.src=logo; img.style.display=''; }
+    document.documentElement.style.setProperty('--accent', acc||'#60a5fa');
+    document.documentElement.dataset.hc = hc||'off';
+    $('#saveStatus').textContent='Applied'; setTimeout(function(){ $('#saveStatus').textContent='' }, 1000);
+  }
+  $('#saveBrand').addEventListener('click', applyBrand);
+  $('#resetBrand').addEventListener('click', function(){ $('#inst').value='University of Bedfordshire Business School'; $('#module').value='SHR018-3 Contemporary Issues in the Workplace'; $('#tutor').value='Brij Naysmith'; $('#logoUrl').value='https://upload.wikimedia.org/wikipedia/en/8/87/University_of_Bedfordshire_logo.svg'; $('#accent').value='#60a5fa'; $('#hc').value='off'; applyBrand(); });
+  applyBrand();
+
+  // ---------- Week Plan (12 weeks) ----------
+  var WEEKS = [ 'W1 – Changing Nature of Work & Orientation','W2 – Hybrid Work & Flexibility','W3 – DEIB & Belonging','W4 – Mental Health & Wellbeing','W5 – AI, Automation & Adaptation','W6 – Employee Experience & Engagement','W7 – Data Privacy & Cybersecurity (A1 due)','W8 – Generational Shifts & Lifelong Learning','W9 – ESG & Sustainability','W10 – Resilience & Change Management','W11 – Reimagining Performance','W12 – Future of Work & Synthesis (A2 due)' ];
+  var weekList=$('#weekList'), planWeek=$('#planWeek');
+  WEEKS.forEach(function(w,i){ var li=document.createElement('li'); li.textContent=w; weekList.appendChild(li); var o=document.createElement('option'); o.value=i+1; o.textContent='Week '+(i+1); planWeek.appendChild(o); });
+  $('#downloadPlan').addEventListener('click', function(){ var wk=Number($('#planWeek').value||1); var topic=WEEKS[wk-1]; var focus=$('#planFocus').value||''; var slots=[['00:00–00:15','Arrival, recap & aims'],['00:15–01:15','Concepts & cases (mini‑lecture + discussion)'],['01:15–01:30','Break'],['01:30–02:30','Role‑play simulation aligned to topic'],['02:30–02:45','Break'],['02:45–03:45','Policy/strategy lab or data activity'],['03:45–04:00','Wrap‑up, reflection & feed‑forward']]; var html = '<h1>Lesson Plan – '+topic+'</h1><p><em>Session length: 4 hours</em></p>'+(focus?('<p><strong>Custom focus:</strong> '+focus+'</p>'):'')+'<table><tr><th>Time</th><th>Activity</th><th>Resources</th><th>Notes</th></tr>'+slots.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>Bot tabs: Quiz/Role‑Play/Policy</td><td></td></tr>'}).join('')+'</table>'; download('Week'+wk+'_LessonPlan.doc', '<!doctype html><html><body>'+html+'</body></html>', 'application/msword'); });
+
+  // ---------- Quizzes ----------
+  var QUIZ_BANK = {
+    'Hybrid Work & Flexibility': [
+      {q:'Which is a primary objective of a hybrid‑working policy?', type:'mc', options:['Maximise office occupancy','Provide flexible location options while maintaining performance and inclusion','Eliminate all in‑person meetings','Reduce IT costs only'], a:1, exp:'Hybrid aims to balance flexibility, performance, team cohesion and inclusion.'},
+      {q:'Name one inclusion risk with hybrid work and a mitigation.', type:'sa', a:'Proximity bias; rotate in‑office days / use structured check‑ins', exp:'Inclusion risks include proximity bias and unequal access to information; mitigate with structured comms and equitable norms.'}
+    ],
+    'DEIB & Belonging': [
+      {q:'What practice best reduces bias in hiring?', type:'mc', options:['Unstructured chats','Single interviewer','Structured scoring with multiple assessors','Manager gut feel'], a:2, exp:'Structured methods improve validity and fairness.'},
+      {q:'Give one example of a microaggression to be alert to and a manager response.', type:'sa', a:'Interrupting/credit stealing; manager intervenes, re‑centres credit, sets norms', exp:'Managers should call in, set norms, and support affected employees.'}
+    ],
+    'Mental Health & Wellbeing': [
+      {q:'Which approach is most appropriate for a wellbeing conversation?', type:'mc', options:['Start with policy sanctions','Open, empathetic discussion with signposting and adjustments','Avoid discussion','Ask for medical history details immediately'], a:1, exp:'Supportive, confidential approach with signposting and reasonable adjustments.'}
+    ],
+    'AI, Automation & Adaptation': [
+      {q:'Which HR risk arises from AI‑assisted decisions?', type:'mc', options:['Better documentation only','Algorithmic bias and opacity','Unlimited fairness','Automatic compliance'], a:1, exp:'Bias/opacity require governance, transparency and human oversight.'}
+    ],
+    'Employee Experience & Engagement': [
+      {q:'What strengthens employee voice sustainably?', type:'mc', options:['One‑off survey only','Multi‑channel listening and action tracking','Anonymous suggestion box only','Ignoring dissent'], a:1, exp:'Combine surveys, forums, 1:1s and visible action.'}
+    ],
+    'Data Privacy & Cybersecurity': [
+      {q:'What’s a good principle for HR data use?', type:'mc', options:['Collect everything, keep forever','Purpose limitation, minimisation and secure storage','Share broadly for innovation','Ignore retention schedules'], a:1, exp:'Collect only what is necessary, store securely, retain appropriately.'}
+    ],
+    'Generational Shifts & Skills': [
+      {q:'Which is more important than generational stereotypes?', type:'mc', options:['Astrology','Evidence about roles, tenure and career stage','Office myths','Viral posts'], a:1, exp:'Focus on roles and life stages rather than broad stereotypes.'}
+    ],
+    'ESG & Sustainability': [
+      {q:'How can HR contribute to ESG?', type:'mc', options:['Not involved','Integrate skills, DEIB, supply‑chain labour standards and green roles','Only recycling','Only tree‑planting days'], a:1, exp:'People practices underpin the S and G as well as green skills.'}
+    ],
+    'Resilience & Change Management': [
+      {q:'What helps reduce change resistance?', type:'mc', options:['Surprise launches','Early involvement, clear rationale, support','Rumours','Top‑down mandates only'], a:1, exp:'Involve people early, explain why, provide support and feedback loops.'}
+    ],
+    'Performance (Reimagined)': [
+      {q:'Which approach improves fairness?', type:'mc', options:['Forced ranking only','Regular coaching conversations with clear goals and evidence','Secret ratings','Annual review only'], a:1, exp:'Continuous feedback with evidence and clear criteria improves fairness.'}
+    ]
+  };
+  var quizState={topic:null, items:[], idx:0, correct:0, start:0, answers:[]}; var quizResults=[]; var quizTopicStats={};
+  (function renderQuizTopics(){ var sel=$('#quizTopic'); sel.innerHTML=''; Object.keys(QUIZ_BANK).forEach(function(t){ var o=document.createElement('option'); o.value=t; o.textContent=t; sel.appendChild(o); }); })();
+  function updateKPI(){ $('#kpiQ').textContent=quizState.idx+'/'+quizState.items.length; var pct=quizState.answers.length? Math.round((quizState.correct/quizState.answers.length)*100):0; $('#kpiScore').textContent=pct+'%'; $('#kpiTime').textContent=timeFmt(Date.now()-quizState.start); }
+  function renderQuestion(){ var el=$('#quizArea'); el.style.display=''; el.innerHTML=''; if(quizState.idx>=quizState.items.length){ var pct=Math.round((quizState.correct/quizState.answers.length)*100); el.innerHTML='<h3>Finished!</h3><p>You scored <strong>'+pct+'%</strong> on <em>'+quizState.topic+'</em>.</p>'; saveQuizResult(pct); renderQuizAnalytics(); return; } var item=quizState.items[quizState.idx]; var wrap=document.createElement('div'); wrap.innerHTML='<div><strong>Q'+(quizState.idx+1)+'.</strong> '+item.q+'</div>'; if(item.type==='mc'){ var ul=document.createElement('ul'); ul.className='list'; item.options.forEach(function(opt,i){ var li=document.createElement('li'); li.innerHTML='<label><input type="radio" name="opt" value="'+i+'"/> '+opt+'</label>'; ul.appendChild(li); }); wrap.appendChild(ul);} else { var ta=document.createElement('textarea'); ta.id='sa'; ta.placeholder='Type your answer…'; wrap.appendChild(ta);} var btn=document.createElement('button'); btn.textContent='Check'; btn.onclick=function(){checkAnswer(item)}; wrap.appendChild(btn); var fb=document.createElement('div'); fb.id='fb'; fb.className='small'; fb.style.marginTop='8px'; wrap.appendChild(fb); el.appendChild(wrap);} 
+  function normalize(text){ return text.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim(); }
+  function checkAnswer(item){ var ok=false, userA=''; if(item.type==='mc'){ var sel=document.querySelector('input[name=opt]:checked'); if(!sel){ alert('Please choose an option'); return;} userA=sel.value; ok=Number(userA)===item.a; } else { userA=$('#sa').value.trim(); if(!userA){ alert('Please type an answer'); return;} var n=normalize(userA); ok = n.includes('bias') || n.includes('example') || n.includes('support') || n.includes('mitigate') || n.includes('reskill') || n.includes('adjust'); } quizState.answers.push({q:item.q, a:userA, correct:ok}); if(ok) quizState.correct++; var fb=$('#fb'); fb.textContent = item.exp; quizState.idx++; updateKPI(); setTimeout(renderQuestion, 600); }
+  function saveQuizResult(pct){ var rec={ts:new Date().toISOString(), topic:quizState.topic, score:pct, items:quizState.items.length, duration: timeFmt(Date.now()-quizState.start)}; quizResults.push(rec); quizTopicStats[rec.topic]=quizTopicStats[rec.topic]||{attempts:0,total:0}; quizTopicStats[rec.topic].attempts++; quizTopicStats[rec.topic].total+=pct; }
+  function renderQuizAnalytics(){ var div=$('#quizSummary'); if(!Object.keys(quizTopicStats).length){ div.textContent='No quiz attempts yet.'; return;} var rows=Object.entries(quizTopicStats).map(function(kv){var t=kv[0],v=kv[1]; return '<tr><td>'+t+'</td><td>'+ (v.total/v.attempts).toFixed(1)+'%</td><td>'+v.attempts+'</td></tr>';}).join(''); div.innerHTML='<table><tr><th>Topic</th><th>Avg Score</th><th>Attempts</th></tr>'+rows+'</table>'; }
+  $('#startQuiz').addEventListener('click', function(){ var topic=$('#quizTopic').value; quizState.topic=topic; quizState.items=shuffle(QUIZ_BANK[topic].slice()); quizState.idx=0; quizState.correct=0; quizState.start=Date.now(); quizState.answers=[]; renderQuestion(); updateKPI(); });
+  $('#shuffle').addEventListener('click', function(){ $('#startQuiz').click(); });
+  $('#downloadQuizCSV').addEventListener('click', function(){ if(!quizResults.length){ alert('No quiz results yet.'); return;} var header='timestamp,topic,score,items,duration
+'; var rows=quizResults.map(function(r){return r.ts+','+r.topic+','+r.score+','+r.items+','+r.duration}).join('
+'); download('quiz_results.csv', header+rows, 'text/csv'); });
+
+  // ---------- Case Packs ----------
+  var CASE_PACKS = {
+    'NHS (Acute Trust)': { context:'24/7 patient care, rota coverage, safety‑critical roles, AfC bands, unions active (e.g., Unison, RCN).', cases:['Hybrid request from a clinical admin team balancing clinic coverage.','AI triage tool rollout—concerns about bias and safety.','Wellbeing plan for shift workers post‑incident.'], overrides:{ 'Sickness Absence Review (Long‑term)': { persona:{ role:'Clinical Admin Coordinator' } } } },
+    'Higher Education (HE)': { context:'Term‑time patterns, research/teaching split, academic freedom, UCU presence.', cases:['Department restructure affecting teaching loads.','DEIB concerns over seminar participation norms.','Probation review for early‑career lecturer.'], overrides:{ 'Probation Review Meeting': { persona:{ role:'Lecturer' } } } },
+    'Retail (Multi‑site)': { context:'Store trading hours, footfall variability, seasonal peaks, USDAW presence in some areas.', cases:['Performance dips on late shifts.','Sickness absence review after injury.','ESG initiative around packaging & returns.'], overrides:{ 'Sickness Absence Review (Long‑term)': { persona:{ role:'Store Administrator' } } } },
+    'Tech Startup': { context:'Rapid growth, role ambiguity, equity vs salary, hybrid‑first culture.', cases:['AI feature launch and employee data concerns.','Engagement drop in engineering team.','TU relations: first recognition request.'], overrides:{} },
+    'Local Government': { context:'Budget constraints, statutory services, elected member scrutiny, recognised unions (Unison, GMB).', cases:['Restructuring with potential collective redundancies.','Whistleblowing on procurement.','Hybrid policy balancing public‑facing services.'], overrides:{ 'Redundancy Consultation (Individual)': { persona:{ role:'Housing Team Leader' } } } }
+  };
+  var currentCasePack=null;
+  function renderCasePacks(){ var sel=$('#casePack'); var sel2=$('#casePackSel'); sel.innerHTML=''; sel2.innerHTML=''; var none=document.createElement('option'); none.value='(none)'; none.textContent='(none)'; sel2.appendChild(none); Object.keys(CASE_PACKS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; sel.appendChild(o); var o2=document.createElement('option'); o2.value=k; o2.textContent=k; sel2.appendChild(o2); }); if(!sel.value) sel.selectedIndex=0; updateCasePreview(); }
+  function updateCasePreview(){ var key=$('#casePack').value; var p=CASE_PACKS[key]; var box=$('#casePreview'); if(!p){ box.innerHTML='<em>Select a case pack…</em>'; return;} box.innerHTML='<h3>'+key+'</h3><p><strong>Context:</strong> '+p.context+'</p><h4>Included cases</h4><ul>'+p.cases.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul>'; }
+  $('#casePack').addEventListener('change', updateCasePreview);
+  $('#loadCase').addEventListener('click', function(){ var key=$('#casePack').value; currentCasePack = CASE_PACKS[key]; $('#casePackSel').value = key; alert('Case pack loaded into Role‑Play context. Use Reset to apply.'); });
+  $('#downloadCase').addEventListener('click', function(){ var key=$('#casePack').value; var p=CASE_PACKS[key]; if(!p){ alert('Select a case pack first.'); return; } var html='<h1>Case Pack – '+key+'</h1><p><strong>Context:</strong> '+p.context+'</p><h2>Cases</h2><ol>'+p.cases.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ol><p style="font-size:12px;color:#666">Educational handout</p>'; download('CasePack_'+key.replace(/\s+/g,'_')+'.doc', '<!doctype html><html><body>'+html+'</body></html>', 'application/msword'); });
+  renderCasePacks();
+
+  // ---------- Role‑Play Engine ----------
+  var SCENARIOS = {
+    'TU Relations: Pay Negotiation (Collective Bargaining)': {
+      persona:{name:'Alex Morgan', role:'Union Representative', mood:'assertive', backstory:'Seeking a consolidated pay uplift and improvements to overtime rates.'},
+      uk:'Where a union is recognised, bargaining follows the recognition agreement. Consider information sharing for bargaining, ACAS guidance, and member consultation on proposals.',
+      states:[
+        {id:'start', replies:{easy:'Thanks for meeting—members are concerned about rising costs.', standard:'We’re here to discuss pay.', hard:'We need a 10% rise or we ballot.'}, hints:'Set respectful tone; agree agenda, ground rules, and information needs.', goals:['purpose','neutral','notes']},
+        {id:'exchange', trigger:['proposal','offer','counter','what are you seeking'], replies:{easy:'We propose 8% plus improved overtime.', standard:'Members want a real‑terms rise.', hard:'Your profits can fund this.'}, hints:'Explore ability‑to‑pay, comparators, total reward, one‑off vs consolidated, phasing.', goals:['openQ','probe','evidence']},
+        {id:'options', trigger:['options','phased','non pay','benefits'], replies:{easy:'We could phase or add cost‑of‑living one‑off.', standard:'Maybe extra leave or benefits.', hard:'No interest in one‑offs.'}, hints:'Generate packages; check equality impacts; consider implementation dates.', goals:['options','empathy']},
+        {id:'close', trigger:['summarise','next','consult'], replies:{easy:'We’ll consult members on the package.', standard:'When can we meet again?', hard:'Without movement, we’ll escalate.'}, hints:'Summarise proposals, next meeting date, member consultation, comms plan.', goals:['summary','next']}
+      ]
+    },
+    'Restructuring (Collective Consultation)': {
+      persona:{name:'Priya Shah', role:'Employee Representative', mood:'skeptical', backstory:'Representing a group at risk due to proposed restructure.'},
+      uk:'For proposed redundancies of 20+ at one establishment, consult collectively for a minimum period appropriate to the thresholds. Provide information on reasons, numbers, selection methods, and consider alternatives.',
+      states:[
+        {id:'start', replies:{easy:'Please explain the proposal and who is affected.', standard:'We need clarity on numbers and timeline.', hard:'This looks like a done deal.'}, hints:'Set purpose; explain no final decisions; outline proposed changes; provide written information.', goals:['purpose','neutral','evidence']},
+        {id:'discussion', trigger:['why','rationale','numbers','pool','criteria'], replies:{easy:'Demand has fallen; we propose merging teams.', standard:'Approx. 35 roles affected; pool and criteria draft shared.', hard:'Criteria feel unfair.'}, hints:'Discuss rationale, numbers, pool, criteria; invite alternatives and mitigations.', goals:['openQ','probe','evidence']},
+        {id:'alternatives', trigger:['alternatives','redeploy','voluntary','retrain'], replies:{easy:'Redeployment list would help.', standard:'Could we seek volunteers first?', hard:'Freeze hiring elsewhere.'}, hints:'Explore redeployment, voluntary options, reduced hours, training.', goals:['options','wellbeing']},
+        {id:'close', trigger:['timeline','summarise','next'], replies:{easy:'What’s the consultation timeline?', standard:'When is the next meeting?', hard:'We’ll need to brief colleagues.'}, hints:'Summarise points, confirm consultation period, next meetings, and feedback routes.', goals:['summary','next']}
+      ]
+    },
+    'Hybrid Work Request (Flexible Working)': {
+      persona:{name:'Samira Khan', role:'Project Analyst', mood:'hopeful', backstory:'Requests hybrid arrangement due to caring responsibilities.'},
+      uk:'Consider UK flexible working request process and equality impacts; right to be accompanied in formal meetings.',
+      states:[
+        {id:'start', replies:{easy:'Thanks for meeting—I’m hopeful we can agree a hybrid pattern.', standard:'I wanted to discuss my hybrid working request.', hard:'I don’t see why this should be a problem—others do it.'}, hints:'Open with purpose, neutrality, right to be accompanied, confidentiality; outline process & timescales.', goals:['purpose','neutral','companion','confidentiality','notes']},
+        {id:'need', trigger:['why','purpose','request','tell me','talk me through'], replies:{easy:'Two days at home help me manage school drop‑offs.', standard:'Hybrid would help my focus for deep work.', hard:'Commuting wastes time.'}, hints:'Use open questions; explore role requirements, team coverage, inclusion risks; consider trial periods.', goals:['openQ','probe','empathy']},
+        {id:'assessment', trigger:['impact','evidence','specific','example'], replies:{easy:'I can cover core hours and key meetings.', standard:'I checked client needs; most sessions are online.', hard:'We rarely need the office anyway.'}, hints:'Assess operational impact, fairness, inclusion (proximity bias), data on outcomes.', goals:['evidence','options']},
+        {id:'options', trigger:['options','adjust','trial','support'], replies:{easy:'Happy to try a 3‑month pilot with review.', standard:'I could align in‑office days with the team.', hard:'I don’t want monitoring software.'}, hints:'Co‑create pattern, set review points; agree measures; reassure on trust and outputs.', goals:['options','wellbeing']},
+        {id:'close', trigger:['next','summarise','wrap','thanks'], replies:{easy:'Thank you—what happens next?', standard:'When will I hear?', hard:'Please don’t delay this.'}, hints:'Summarise, next steps, timescales, communication, appeal route.', goals:['summary','next']}
+      ]
+    },
+    'AI Redesign Consultation (Automation)': {
+      persona:{name:'Diego Morales', role:'Operations Associate', mood:'anxious', backstory:'Worried about AI automation changing tasks and roles.'},
+      uk:'Consult where changes may impact roles; consider equality impacts; provide training opportunities and fair selection if redundancy risk emerges.',
+      states:[
+        {id:'start', replies:{easy:'I’m nervous about the new AI system.', standard:'We heard tasks will change.', hard:'This is just job cuts, isn’t it?'}, hints:'Explain purpose of consultation; transparency; no decisions pre‑judged; invite concerns.', goals:['purpose','neutral','openQ']},
+        {id:'concerns', trigger:['tell me','what worries','talk me through','how do you feel'], replies:{easy:'Losing tasks I enjoy.', standard:'Not sure how I’ll be assessed.', hard:'It will make us redundant.'}, hints:'Acknowledge feelings; probe tasks, skills; discuss upskilling pathways.', goals:['empathy','probe']},
+        {id:'evidence', trigger:['specific','example','what tasks','which'], replies:{easy:'Invoice matching and basic queries.', standard:'Reporting steps can be automated.', hard:'Managers won’t say specifics.'}, hints:'Clarify which tasks change; outline training plans; assess impacts & timelines.', goals:['evidence','options']},
+        {id:'support', trigger:['training','reskill','support','coaching'], replies:{easy:'I’d take training in data quality.', standard:'Shadowing could help.', hard:'Training won’t fix job losses.'}, hints:'Discuss reskilling, redeployment, fair selection if needed; wellbeing signposts.', goals:['options','wellbeing']},
+        {id:'close', trigger:['next','summarise','wrap'], replies:{easy:'Thanks—what are the next milestones?', standard:'When do we get the plan?', hard:'I want guarantees.'}, hints:'Summarise, milestones, how feedback will be used, next comms date.', goals:['summary','next']}
+      ]
+    },
+    'Mental Health Support Conversation': {
+      persona:{name:'Aisha Patel', role:'Customer Advisor', mood:'distressed', backstory:'Recent absence and workload stress.'},
+      uk:'Discuss reasonable adjustments; consider OH referral with consent; maintain confidentiality and minimal necessary records.',
+      states:[
+        {id:'start', replies:{easy:'Thanks for meeting—I’m struggling.', standard:'I’ve had a tough few weeks.', hard:'I don’t want to talk about it.'}, hints:'Create a safe space: purpose, privacy, right to be accompanied; voluntary sharing.', goals:['purpose','confidentiality','empathy']},
+        {id:'explore', trigger:['tell me','talk me through','how are you','what happened'], replies:{easy:'High call volumes and poor sleep.', standard:'Deadlines feel constant.', hard:'It’s personal.'}, hints:'Use open questions; avoid medical interrogation; focus on work factors and support.', goals:['openQ','probe']},
+        {id:'support', trigger:['support','adjust','help','reasonable'], replies:{easy:'Temporary reduced targets would help.', standard:'A day a week from home would help.', hard:'I don’t want OH involved.'}, hints:'Discuss adjustments, breaks, flexible options, signpost support channels.', goals:['wellbeing','options']},
+        {id:'evidence', trigger:['evidence','note','record'], replies:{easy:'I can provide fit notes if needed.', standard:'I have HR guidance emails.', hard:'I don’t want anything recorded.'}, hints:'Explain note‑taking purpose; minimal necessary data; check consent for referrals.', goals:['notes','evidence']},
+        {id:'close', trigger:['next','summarise','wrap'], replies:{easy:'Thanks—what’s next?', standard:'When will adjustments start?', hard:'Please keep this confidential.'}, hints:'Summarise supports, review dates, confidentiality reminders.', goals:['summary','next']}
+      ]
+    }
+  };
+
+  var BEHAVIOUR_MAP = {
+    purpose:[/purpose|agenda|why we are here|case for change|consultation/i],
+    neutral:[/impartial|neutral|not decided|open mind|no decision yet/i],
+    companion:[/accompanied|companion|trade union|colleague/i],
+    confidentiality:[/confidential|privacy|kept between us|sensitive/i],
+    notes:[/notes|note[- ]?taker|record|minutes/i],
+    openQ:[/tell me|talk me through|how did|what happened|can you explain|how are you|what worries|when did|could you outline/i],
+    empathy:[/thank you|appreciate|i understand|i can see|sorry you|recognise|i hear/i],
+    probe:[/specific|example|when exactly|date|time|who was|where|which|how often|comparators|ability to pay/i],
+    evidence:[/evidence|data|metrics|survey|witness|document|email|cctv|fit note|oh|occupational health|selection criteria/i],
+    wellbeing:[/wellbeing|support|eap|occupational health|stress|adjustments|phased return/i],
+    options:[/options|adjust|flex|trial|mediation|training|coaching|reskill|redeploy|pilot|redeployment|phased|one[- ]?off/i],
+    summary:[/to summarise|in summary|what i have heard|let me recap|so next|in principle/i],
+    next:[/next steps|you will hear|timeline|timescale|follow up|milestone|appeal|consult/i]
+  };
+  var WEIGHTS={purpose:8,neutral:8,companion:4,confidentiality:6,notes:4,openQ:12,probe:12,empathy:10,evidence:8,wellbeing:8,options:10,summary:5,next:5};
+
+  var role = {scenario:null, idx:0, difficulty:'standard', instructor:false, flags:new Set(), score:0, start:0, turns:0};
+  function renderScenarios(){ var sel=$('#scenario'); sel.innerHTML=''; Object.keys(SCENARIOS).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; sel.appendChild(o); }); }
+  function applyCaseOverrides(p){ if(!currentCasePack) return p; var scName = $('#scenario').value; var ov = currentCasePack.overrides && currentCasePack.overrides[scName]; if(ov && ov.persona){ p = JSON.parse(JSON.stringify(p)); p.persona = Object.assign({}, p.persona, ov.persona); } return p; }
+  function pushBot(text){ addMsg('bot','BOT',text); logTurn('BOT','System',text); }
+  function say(text){ var who=role.scenario.persona.name.split(' ')[0]; addMsg('bot', who, text); logTurn('BOT',who,text); }
+  function addMsg(type,who,text){ var chat=$('#chat'); var div=document.createElement('div'); div.className='msg '+type; div.innerHTML='<div class="who">'+who[0]+'</div><div class="bubble">'+text+'</div>'; chat.appendChild(div); chat.scrollTop=chat.scrollHeight; }
+  function resetRole(){ role.idx=0; role.flags=new Set(); role.score=0; role.turns=0; role.start=Date.now(); var key=$('#scenario').value; var sc=SCENARIOS[key]; sc = applyCaseOverrides(sc); role.scenario=sc; role.difficulty=$('#difficulty').value; role.instructor=$('#instructor').value==='on'; $('#chat').innerHTML=''; var cp=$('#casePackSel').value; if(cp && cp!=='(none)'){ pushBot('<strong>Case Context:</strong> '+CASE_PACKS[cp].context); }
+    pushBot('You are meeting '+sc.persona.name+' ('+sc.persona.role+'). They seem '+sc.persona.mood+'. '+(role.instructor? 'HINT: '+sc.states[0].hints:'')); say(sc.states[0].replies[role.difficulty]); renderBehaviours(); renderScore(); renderRoleKPI(); renderUKSignpost(); }
+  function onSend(){ var txt=$('#userInput').value.trim(); if(!txt) return; addMsg('user','You',txt); logTurn('YOU','You',txt); $('#userInput').value=''; role.turns++; Object.entries(BEHAVIOUR_MAP).forEach(function(ent){ var feat=ent[0], regs=ent[1]; if(regs.some(function(r){return r.test(txt)})) role.flags.add(feat); }); var st=role.scenario.states[role.idx]; var next=role.scenario.states[role.idx+1]; if(next && next.trigger && next.trigger.some(function(t){ return txt.toLowerCase().includes(t) })){ role.idx++; if(role.instructor) pushBot('<span class="small">HINT:</span> '+next.hints); say(next.replies[role.difficulty]); } else { var matched = st.goals.some(function(g){ return role.flags.has(g) }); if(matched){ say(st.replies[role.difficulty]); if(role.instructor && next){ pushBot('<span class="small">Prompt next: '+next.trigger.join(', ')+'</span>'); } role.idx=Math.min(role.idx+1, role.scenario.states.length-1); } else { pushBot('Consider: '+st.hints); } }
+    renderBehaviours(); renderScore(); renderRoleKPI(); }
+  $('#send').addEventListener('click', onSend); $('#userInput').addEventListener('keydown', function(e){ if(e.key==='Enter') onSend(); }); $('#reset').addEventListener('click', resetRole);
+  function renderBehaviours(){ var ul=$('#behaviours'); ul.innerHTML=''; Object.keys(WEIGHTS).forEach(function(k){ var hit=role.flags.has(k); var li=document.createElement('li'); li.innerHTML='<span class="badge">'+k+(hit?' ✓':'')+'</span>'; ul.appendChild(li); }); }
+  function renderScore(){ var total=0; Object.entries(WEIGHTS).forEach(function(kv){ var k=kv[0], w=kv[1]; if(role.flags.has(k)) total+=w; }); role.score=Math.min(100,total); $('#roleScore').textContent=String(role.score); }
+  function renderRoleKPI(){ $('#roleTime').textContent=timeFmt(Date.now()-role.start); $('#roleTurns').textContent=String(role.turns); }
+  function renderUKSignpost(){ var box=$('#ukSignpost'); box.textContent = role.instructor? ('UK signposting: '+role.scenario.uk) : ''; }
+  renderScenarios(); resetRole(); $('#scenario').addEventListener('change', resetRole); $('#difficulty').addEventListener('change', resetRole); $('#instructor').addEventListener('change', function(){ role.instructor=$('#instructor').value==='on'; renderUKSignpost(); });
+
+  // Transcript & analytics
+  var roleTurns=[]; var roleHistory=[];
+  function logTurn(who, actor, text){ roleTurns.push({ts:new Date().toISOString(), scenario:$('#scenario').value, who:who, actor:actor, text:text}); }
+  function saveRoleRecord(){ roleHistory.push({ts:new Date().toISOString(), scenario:$('#scenario').value, score:role.score, features:Array.from(role.flags), turns:role.turns, duration: timeFmt(Date.now()-role.start)}); renderRoleAnalytics(); }
+  $('#exportTranscript').addEventListener('click', function(){ if(!roleTurns.length){ alert('No transcript yet.'); return;} var header='timestamp,scenario,who,actor,text
+'; var rows=roleTurns.map(function(t){return t.ts+ ',"'+ t.scenario +'",'+ t.who +',"'+ t.actor +'","'+ t.text.replace(/"/g,'""') +'"'}).join('
+'); download('roleplay_transcript.csv', header+rows, 'text/csv'); });
+  $('#downloadRoleCSV').addEventListener('click', function(){ if(!roleHistory.length){ alert('No role‑play sessions yet.'); return;} var header='timestamp,scenario,score,turns,duration,features
+'; var rows=roleHistory.map(function(r){return r.ts+','+r.scenario+','+r.score+','+r.turns+','+r.duration+',"'+r.features.join(' ')+'"'}).join('
+'); download('roleplay_scores.csv', header+rows, 'text/csv'); });
+  $('#downloadRoleTurns').addEventListener('click', function(){ if(!roleTurns.length){ alert('No turns yet.'); return;} var header='timestamp,scenario,who,actor,text
+'; var rows=roleTurns.map(function(t){return t.ts+ ',"'+ t.scenario +'",'+ t.who +',"'+ t.actor +'","'+ t.text.replace(/"/g,'""') +'"'}).join('
+'); download('roleplay_turns.csv', header+rows, 'text/csv'); });
+  function renderRoleAnalytics(){ var div=$('#roleSummary'); if(!roleHistory.length){ div.textContent='No role‑play records yet.'; return;} var featureCounts={}; roleHistory.forEach(function(r){ r.features.forEach(function(f){ featureCounts[f]=(featureCounts[f]||0)+1; }); }); var featRows = Object.entries(featureCounts).sort(function(a,b){return b[1]-a[1]}).map(function(kv){return '<tr><td>'+kv[0]+'</td><td>'+kv[1]+'</td></tr>';}).join(''); var rows = roleHistory.map(function(r){return '<tr><td>'+r.ts+'</td><td>'+r.scenario+'</td><td>'+r.score+'</td><td>'+r.turns+'</td><td>'+r.duration+'</td></tr>';}).join(''); div.innerHTML = '<table><tr><th>Timestamp</th><th>Scenario</th><th>Score</th><th>Turns</th><th>Duration</th></tr>'+rows+'</table><div class="divider"></div><strong>Feature Hits (all sessions)</strong><table><tr><th>Feature</th><th>Count</th></tr>'+featRows+'</table>'; }
+
+  // ---------- Policy Builder ----------
+  var POLICY_DEFAULTS = {
+    hybrid:{principles:'Fairness, inclusion, trust, outcomes‑focused performance, health & safety, data minimisation.', stages:'Informal discussion
+Written request
+Operational assessment & trial
+Outcome & review
+Appeal', times:'Acknowledge within 5 working days; assessment within 28 days; trial 8–12 weeks; review at 3 months.', rights:'To request flexibility, to be heard, to be accompanied, to equal opportunity, to appeal.', uk:'Consider equality impacts, H&S for home working, data minimisation for monitoring; ensure fair access to opportunities.'},
+    wellbeing:{principles:'Confidentiality, dignity, early support, reasonable adjustments, shared responsibility.', stages:'Self/manager referral
+Wellbeing conversation
+Support plan & adjustments
+Review
+Escalation if needed', times:'Initial meeting within 7 days of request; review monthly.', rights:'To a safe environment, to support/adjustments, to privacy, to fair processes.', uk:'Use minimal necessary records; consider OH referral with consent; discuss reasonable adjustments and review dates.'},
+    deib:{principles:'Respect, equity, anti‑bias, transparency, accountability, zero tolerance for discrimination.', stages:'Reporting routes
+Initial triage
+Investigation
+Outcome & actions
+Learning & monitoring', times:'Prompt triage (within 5 days), proportionate investigation and timely updates.', rights:'To report concerns, to be protected from retaliation, to fair investigation, to appeal.', uk:'Protect against victimisation; apply fair process; address systemic issues (progression, pay equity).'},
+    ai:{principles:'Transparency, human oversight, fairness, explainability, data minimisation, accountability.', stages:'Purpose & scope definition
+Impact assessment
+Consultation & training
+Deployment & safeguards
+Review & audit', times:'Impact assessment before deployment; periodic audits (6–12 months).', rights:'To understandable decisions, to contest significant automated decisions where applicable, to training opportunities.', uk:'Consider equality impacts of automation; maintain human oversight; document decision logic and data minimisation.'},
+    esg:{principles:'Sustainability, just transition, social value, ethical supply chains, transparency.', stages:'Materiality & baselining
+Engagement & co‑design
+Skills & behaviour change
+Measurement
+Continuous improvement', times:'Roadmap with quarterly updates; annual review.', rights:'To participate, to fair change, to development for green roles.', uk:'Engage staff fairly; consider equality impacts of travel/space policies; link to training pathways.'}
+  };
+  function buildPolicy(){ var org=$('#orgName').value||'Your Organisation'; var type=$('#policyType').value; var d=POLICY_DEFAULTS[type]||{}; var defaultsPol={principles:'Fairness, consistency, confidentiality, prompt handling, right to be accompanied.', stages:'Informal discussion
+Investigation
+Hearing
+Outcome & appeals', times:'Indicative timescales communicated and adhered to where reasonable.', rights:'To be informed of concerns, to respond, to be accompanied, to present evidence, and to appeal.', uk:'Educational template—adapt to your context.'}; var principles=$('#principles').value||d.principles||defaultsPol.principles; var stages=($('#stages').value||d.stages||defaultsPol.stages).split(/
++/).map(function(s){return s.trim()}).filter(Boolean); var times=$('#timescales').value||d.times||defaultsPol.times; var rights=$('#rights').value||d.rights||defaultsPol.rights; var uk=d.uk||defaultsPol.uk; var titles={hybrid:'Hybrid & Flexible Working Policy', wellbeing:'Mental Health & Wellbeing Policy', deib:'Diversity, Equity, Inclusion & Belonging Policy', ai:'AI, Automation & Data Ethics Policy', esg:'Sustainability & ESG People Policy', disciplinary:'Disciplinary Policy', grievance:'Grievance Policy', performance:'Performance Management Policy'}; var title=titles[type]; var today=new Date().toLocaleDateString(); var html = '
+  <div style="font-family:Calibri,Arial,sans-serif; line-height:1.35">
+    <h1 style="margin-bottom:0">'+org+' – '+title+'</h1>
+    <div style="color:#444">Version: 1.0 • Date: '+today+'</div>
+    <h2>1. Purpose</h2>
+    <p>This policy sets out how '+org+' will manage '+title.toLowerCase()+' in a way that is fair, inclusive and evidence‑based.</p>
+    <h2>2. Principles</h2>
+    <p>'+principles+'</p>
+    <h2>3. Scope</h2>
+    <p>This policy applies to all employees of '+org+'. It is a framework for good practice and may be adapted.</p>
+    <h2>4. Procedure</h2>
+    <ol>'+stages.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>
+    <h2>5. Timescales</h2>
+    <p>'+times+'</p>
+    <h2>6. Employee Rights</h2>
+    <p>'+rights+'</p>
+    <h2>7. Roles & Responsibilities</h2>
+    <ul>
+      <li><strong>Leaders:</strong> set expectations, role‑model behaviours, allocate resources.</li>
+      <li><strong>Managers:</strong> apply policy fairly; consult and support.</li>
+      <li><strong>Employees:</strong> engage constructively; uphold standards.</li>
+      <li><strong>HR:</strong> advise on fairness, inclusion and consistency.</li>
+    </ul>
+    <h2>8. Records & Confidentiality</h2>
+    <p>Records are kept proportional and secure, retained per applicable schedules.</p>
+    <p style="font-size:12px;color:#666"><em>Educational template – not legal advice. Align with institutional policy and current guidance.</em></p>
+  </div>'; $('#policyPreview').innerHTML = html; $('#ukPolicyNote').innerHTML = ($('#instructor').value==='on')? '<strong>UK signposting:</strong> '+uk : ''; $('#downloadPolicy').disabled=false; $('#downloadPolicy').onclick=function(){ download(title.replace(/\s+/g,'_')+'.doc', '<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title></head><body>'+html+'</body></html>', 'application/msword'); } }
+  $('#buildPolicy').addEventListener('click', buildPolicy);
+
+  // ---------- Assessment Prep ----------
+  var ISSUES = [ 'Hybrid Work & Flexibility','DEIB & Belonging','Mental Health & Wellbeing','AI, Automation & Adaptation','Employee Experience & Engagement','Data Privacy & Cybersecurity','Generational Shifts & Skills','ESG & Sustainability','Resilience & Change','Performance (Reimagined)' ];
+  (function renderIssues(){ var a1=$('#a1Issue'), a2=$('#a2Issue'); ISSUES.forEach(function(i){ var o1=document.createElement('option'); o1.value=i; o1.textContent=i; a1.appendChild(o1); var o2=document.createElement('option'); o2.value=i; o2.textContent=i; a2.appendChild(o2); }); })();
+  var A2_COMPONENTS=['Employee Engagement','DEIB','Adaptability & Resilience','Sustainability (ESG)','Change Management','Employee Experience','Skills & Learning','Data & Evidence','Governance & Risk'];
+  (function renderA2(){ var wrap=$('#a2Components'); A2_COMPONENTS.forEach(function(c){ var div=document.createElement('div'); div.style.flex='1 1 160px'; div.innerHTML='<label><input type="checkbox" value="'+c+'" checked/> '+c+'</label>'; wrap.appendChild(div); }); })();
+  function a1Outline(){ var issue=$('#a1Issue').value; var sector=$('#a1Sector').value||'General'; var focus=$('#a1Focus').value||'Impact on structures, sustainability and employee experience; implications for HR capabilities.'; var html = '
+  <div style="font-family:Calibri,Arial,sans-serif">
+  <h1>Assessment 1 – Issue Analysis: '+issue+'</h1>
+  <p><strong>Context/Sector:</strong> '+sector+'</p>
+  <h2>1. Introduction</h2>
+  <ul><li>Define the contemporary issue and why it matters now.</li><li>Brief overview of context and scope.</li></ul>
+  <h2>2. Trends & Drivers (PESTLE)</h2>
+  <ul><li>Political/Legal: relevant regulations and standards.</li><li>Economic: labour market, cost/benefit factors.</li><li>Social: workforce expectations, inclusion.</li><li>Technological: tools/platforms, data considerations.</li><li>Environmental: sustainability implications.</li><li>Organisational: strategy, structure and culture.</li></ul>
+  <h2>3. Impacts</h2>
+  <ul><li><strong>Structures & Roles:</strong> redesign, governance, capability.</li><li><strong>Employee Experience:</strong> moments‑that‑matter, engagement, wellbeing.</li><li><strong>Sustainability:</strong> people contribution to ESG goals.</li></ul>
+  <h2>4. Evidence & Cases</h2>
+  <ul><li>Benchmark practices and case examples.</li><li>Data indicators (KPIs) to track.</li></ul>
+  <h2>5. HR Capabilities</h2>
+  <ul><li>Ethical, inclusive, evidence‑based practice.</li><li>Change leadership and stakeholder engagement.</li><li>Learning & skills development.</li></ul>
+  <h2>6. Critical Appraisal</h2>
+  <ul><li>Benefits and risks; trade‑offs; unintended consequences.</li><li>Short‑ vs long‑term considerations.</li></ul>
+  <h2>7. Conclusion</h2>
+  <p>Summarise key insights and set up the strategy focus for Assessment 2.</p>
+  <h2>Appendix</h2>
+  <ul><li>SWOT/TOWS summary for '+issue+'.</li><li>Annotated reading list (to be completed by student).</li></ul>
+  <p style="font-size:12px;color:#666">Generated scaffold – add citations and institutional policy alignment.</p>
+  </div>'; $('#a1Preview').innerHTML=html; $('#downloadA1').disabled=false; $('#downloadA1').onclick=function(){ download('A1_'+issue.replace(/\s+/g,'_')+'_Outline.doc', '<!doctype html><html><head><meta charset="utf-8"></head><body>'+html+'</body></html>', 'application/msword'); } }
+  $('#buildA1').addEventListener('click', a1Outline);
+  function a2Strategy(){ var issue=$('#a2Issue').value; var comps=Array.from(document.querySelectorAll('#a2Components input:checked')).map(function(i){return i.value}); var obj=$('#a2Objectives').value||'Define 3–5 SMART objectives linked to outcomes.'; var tl=$('#a2Timeline').value||'Q1: Consultation & pilots
+Q2: Training & policy rollout
+Q3: Review & iterate'; var sections = comps.map(function(c){ return '<h3>'+c+'</h3><ul><li>Actions</li><li>Owner(s)</li><li>Resources/Training</li><li>Measures & Targets</li><li>Risks & Mitigations</li></ul>'; }).join(''); var html = '
+  <div style="font-family:Calibri,Arial,sans-serif">
+    <h1>Assessment 2 – Strategy for '+issue+'</h1>
+    <h2>1. Objectives (SMART)</h2>
+    <p>'+obj+'</p>
+    <h2>2. Workstreams</h2>
+    '+sections+'
+    <h2>3. Plan & Milestones</h2>
+    <pre style="white-space:pre-wrap">'+tl+'</pre>
+    <h2>4. RACI</h2>
+    <table><tr><th>Activity</th><th>R</th><th>A</th><th>C</th><th>I</th></tr><tr><td>Design</td><td>HRBP</td><td>Director</td><td>Unions/ERGs</td><td>All staff</td></tr><tr><td>Pilot</td><td>Managers</td><td>HRBP</td><td>IT/Facilities</td><td>Stakeholders</td></tr><tr><td>Rollout</td><td>Managers</td><td>Director</td><td>HR/Comms</td><td>All staff</td></tr></table>
+    <h2>5. Measures & Learning Loops</h2>
+    <ul><li>Leading & lagging indicators; baseline and targets.</li><li>Feedback mechanisms; review cadence.</li></ul>
+    <h2>6. Risks & Ethics</h2>
+    <ul><li>Equity & inclusion checks; privacy by design.</li><li>Change fatigue; support and communications.</li></ul>
+    <p style="font-size:12px;color:#666">Generated scaffold – add organisation‑specific context, data and references.</p>
+  </div>'; $('#a2Preview').innerHTML=html; $('#downloadA2').disabled=false; $('#downloadA2').onclick=function(){ download('A2_'+issue.replace(/\s+/g,'_')+'_Strategy.doc', '<!doctype html><html><head><meta charset="utf-8"></head><body>'+html+'</body></html>', 'application/msword'); } }
+  $('#buildA2').addEventListener('click', a2Strategy);
+})();
+</script>
+<div style="margin-top:20px;">
+<h3>Feedback Form</h3>
+<form id="feedbackForm">
+    Name: <input name="name" type="text"/><br/><br/>
+    Feedback:<br/>
+<textarea cols="50" name="feedback" rows="4"></textarea><br/><br/>
+<button onclick="submitFeedback()" type="button">Submit Feedback</button>
+</form>
+<div id="feedbackResult"></div>
+</div>
+<script>
+function submitFeedback() {
+    var form = document.getElementById('feedbackForm');
+    var name = form.name.value;
+    var feedback = form.feedback.value;
+    document.getElementById('feedbackResult').innerHTML = 
+        "<p>Thank you, " + name + "! Your feedback has been recorded.</p>";
+}
+</script>
+<script>
+let activityLog = [];
+
+function logActivity(activity) {
+    const timestamp = new Date().toLocaleString();
+    activityLog.push({ activity, timestamp });
+    console.log("Activity Logged:", activity, timestamp);
+}
+
+function exportLog() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(activityLog));
+    const downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", "activity_log.json");
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
+}
+</script>
+<button onclick="exportLog()">Export Activity Log</button>
+
+<form id="feedback-form" style="margin:20px; padding:10px; border:1px solid #ccc;">
+<h3>Feedback Form</h3>
+<label for="name">Name:</label><br/>
+<input id="name" name="name" style="width:100%;" type="text"/><br/><br/>
+<label for="feedback">Your Feedback:</label><br/>
+<textarea id="feedback" name="feedback" rows="4" style="width:100%;"></textarea><br/><br/>
+<button type="submit">Submit Feedback</button>
+</form>
+</body>
+</html>
